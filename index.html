@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nadi Foundation - River & Wetland Restoration</title>
+    <meta name="description" content="Nadi Foundation is an Indian non-profit that restores rivers and wetlands by working directly with communities.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Work+Sans:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --white: #FFFFFF;
+            --ice-blue: #F1F8FC;
+            --pale-blue: #DEEFF7;
+            --sky-blue: #8FC7E3;
+            --river-blue: #1D74A8;
+            --deep-river-blue: #0F3A57;
+            --navy-gray: #1B3A52;
+
+            --font-display: 'Fraunces', serif;
+            --font-body: 'Work Sans', sans-serif;
+            --font-mono: 'IBM Plex Mono', monospace;
+
+            --transition-speed: 0.3s;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: var(--font-body);
+            color: var(--navy-gray);
+            background-color: var(--white);
+            line-height: 1.6;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4 {
+            font-family: var(--font-display);
+            color: var(--deep-river-blue);
+            margin-top: 0;
+            font-weight: 500;
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 2rem;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+        }
+
+        .eyebrow, .mono-label {
+            font-family: var(--font-mono);
+            text-transform: uppercase;
+            font-size: 0.875rem;
+            letter-spacing: 0.05em;
+            color: var(--river-blue);
+            font-weight: 500;
+        }
+        
+        .eyebrow {
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        /* Focus states */
+        a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+            outline: 3px solid var(--river-blue);
+            outline-offset: 2px;
+        }
+
+        /* Layout */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 5%;
+        }
+
+        section {
+            padding: 5rem 0;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 0.875rem 1.75rem;
+            font-family: var(--font-body);
+            font-weight: 500;
+            text-decoration: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all var(--transition-speed) ease;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: var(--river-blue);
+            color: var(--white);
+            border: 2px solid var(--river-blue);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--deep-river-blue);
+            border-color: var(--deep-river-blue);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--river-blue);
+            border: 2px solid var(--river-blue);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--pale-blue);
+        }
+        
+        .text-link {
+            font-family: var(--font-body);
+            font-weight: 600;
+            color: var(--river-blue);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: gap var(--transition-speed) ease;
+        }
+        
+        .text-link:hover {
+            gap: 0.75rem;
+        }
+
+        /* Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+            .reveal {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            transition: all var(--transition-speed) ease;
+            border-bottom: 1px solid transparent;
+        }
+
+        .navbar.scrolled {
+            background-color: rgba(255, 255, 255, 1);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            border-bottom: 1px solid var(--pale-blue);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: var(--deep-river-blue);
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            fill: var(--river-blue);
+        }
+
+        .logo-text {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--navy-gray);
+            font-weight: 500;
+            transition: color var(--transition-speed) ease;
+        }
+
+        .nav-link:hover {
+            color: var(--river-blue);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+        
+        .hamburger-icon {
+            width: 24px;
+            height: 24px;
+            fill: var(--navy-gray);
+        }
+
+        /* Hero */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: linear-gradient(to bottom, var(--ice-blue) 0%, var(--white) 100%);
+            padding-top: 5rem;
+            overflow: hidden;
+        }
+        
+        .hero-waves {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+        
+        .hero-waves svg {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin-bottom: 4rem;
+        }
+
+        .hero h1 span {
+            color: var(--river-blue);
+        }
+
+        .hero-subhead {
+            font-size: 1.25rem;
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .stat-strip {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(5px);
+            border-top: 1px solid var(--pale-blue);
+            padding: 1.5rem 0;
+            z-index: 2;
+        }
+
+        .stat-strip-container {
+            display: flex;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 5%;
+            font-family: var(--font-mono);
+            font-size: 0.875rem;
+            color: var(--navy-gray);
+        }
+
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .pull-quote {
+            font-family: var(--font-display);
+            font-style: italic;
+            font-size: 1.25rem;
+            color: var(--deep-river-blue);
+            border-left: 3px solid var(--river-blue);
+            padding-left: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.5rem;
+            bottom: 0;
+            width: 2px;
+            background-color: var(--pale-blue);
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2rem;
+        }
+        
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2.35rem;
+            top: 0.25rem;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background-color: var(--white);
+            border: 2px solid var(--river-blue);
+        }
+        
+        .timeline-year {
+            font-family: var(--font-mono);
+            color: var(--river-blue);
+            font-weight: 500;
+            margin-bottom: 0.25rem;
+        }
+        
+        .timeline-title {
+            font-family: var(--font-body);
+            font-weight: 600;
+            color: var(--deep-river-blue);
+            margin-bottom: 0.25rem;
+        }
+        
+        .timeline-desc {
+            margin: 0;
+            font-size: 0.95rem;
+        }
+
+        /* Programs Section */
+        .programs {
+            background-color: var(--ice-blue);
+        }
+        
+        .programs-journey {
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            margin-top: 4rem;
+        }
+        
+        .journey-line {
+            position: absolute;
+            top: 1.5rem;
+            left: 5%;
+            right: 5%;
+            height: 2px;
+            background-image: linear-gradient(to right, var(--river-blue) 50%, transparent 50%);
+            background-size: 10px 2px;
+            background-repeat: repeat-x;
+            z-index: 1;
+        }
+        
+        .program-stage {
+            position: relative;
+            z-index: 2;
+            width: 22%;
+            background: var(--white);
+            padding: 2rem 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(29, 116, 168, 0.05);
+            text-align: center;
+        }
+        
+        .stage-marker {
+            width: 40px;
+            height: 40px;
+            background: var(--white);
+            border: 2px solid var(--river-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: -3.5rem auto 1.5rem auto;
+            position: relative;
+        }
+        
+        .stage-marker-inner {
+            width: 12px;
+            height: 12px;
+            background: var(--sky-blue);
+            border-radius: 50%;
+        }
+        
+        .program-stage .mono-label {
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+        
+        .program-stage h3 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+        }
+        
+        .program-stage p {
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+        /* Impact Section */
+        .impact {
+            background-color: var(--pale-blue);
+        }
+        
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-top: 3rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: var(--white);
+            padding: 2.5rem 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            color: var(--river-blue);
+            margin-bottom: 0.5rem;
+            line-height: 1;
+        }
+        
+        .stat-desc {
+            font-family: var(--font-mono);
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin: 0;
+        }
+        
+        .audit-caption {
+            font-size: 0.875rem;
+            color: var(--navy-gray);
+            opacity: 0.8;
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Testimonials Section */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .quote-card {
+            background-color: var(--ice-blue);
+            padding: 2.5rem;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .quote-text {
+            font-size: 1.1rem;
+            font-style: italic;
+            margin-bottom: 2rem;
+            flex-grow: 1;
+        }
+        
+        .quote-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .author-avatar {
+            width: 48px;
+            height: 48px;
+            background-color: var(--river-blue);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            font-weight: 500;
+        }
+        
+        .author-info h4 {
+            margin: 0;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            font-weight: 600;
+        }
+        
+        .author-info p {
+            margin: 0;
+            font-size: 0.875rem;
+            color: var(--river-blue);
+        }
+
+        /* CTA Section */
+        .cta {
+            background-color: var(--pale-blue);
+        }
+        
+        .cta-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .cta-card {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .cta-number {
+            font-family: var(--font-mono);
+            color: var(--sky-blue);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .cta-card h3 {
+            margin-bottom: 1rem;
+        }
+        
+        .cta-card p {
+            margin-bottom: 2rem;
+            flex-grow: 1;
+        }
+
+        /* Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+        
+        .contact-info-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .contact-info-list li {
+            margin-bottom: 1.5rem;
+        }
+        
+        .contact-info-list strong {
+            display: block;
+            color: var(--deep-river-blue);
+            margin-bottom: 0.25rem;
+        }
+        
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .form-group label {
+            font-family: var(--font-mono);
+            font-size: 0.875rem;
+            text-transform: uppercase;
+        }
+        
+        .form-control {
+            padding: 0.75rem;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-family: var(--font-body);
+            font-size: 1rem;
+        }
+        
+        .form-control:focus {
+            border-color: var(--river-blue);
+            outline: none;
+        }
+        
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--deep-river-blue);
+            color: var(--white);
+            padding: 4rem 0 2rem 0;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+            color: var(--white);
+            text-decoration: none;
+        }
+        
+        .footer-logo .logo-icon {
+            fill: var(--sky-blue);
+        }
+        
+        .footer-desc {
+            color: var(--pale-blue);
+            max-width: 300px;
+        }
+        
+        .footer-col h4 {
+            color: var(--white);
+            font-family: var(--font-mono);
+            text-transform: uppercase;
+            font-size: 0.875rem;
+            letter-spacing: 0.05em;
+            margin-bottom: 1.5rem;
+        }
+        
+        .footer-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+        
+        .footer-links a {
+            color: var(--pale-blue);
+            text-decoration: none;
+            transition: color var(--transition-speed);
+        }
+        
+        .footer-links a:hover {
+            color: var(--white);
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.875rem;
+            color: var(--sky-blue);
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 860px) {
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 80%;
+                max-width: 300px;
+                height: 100vh;
+                background-color: var(--white);
+                flex-direction: column;
+                justify-content: center;
+                padding: 2rem;
+                box-shadow: -5px 0 30px rgba(0, 0, 0, 0.1);
+                transition: right 0.3s ease;
+                z-index: 1001;
+            }
+            
+            .nav-links.open {
+                right: 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+                z-index: 1002;
+            }
+            
+            .nav-overlay {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.5);
+                opacity: 0;
+                pointer-events: none;
+                transition: opacity 0.3s ease;
+                z-index: 1000;
+            }
+            
+            .nav-overlay.open {
+                opacity: 1;
+                pointer-events: all;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+            
+            .stat-strip {
+                position: relative;
+                background: var(--ice-blue);
+                border-top: none;
+            }
+            
+            .stat-strip-container {
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .about-grid, .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .programs-journey {
+                flex-direction: column;
+                gap: 2rem;
+                margin-top: 2rem;
+            }
+            
+            .journey-line {
+                display: none;
+            }
+            
+            .program-stage {
+                width: 100%;
+                padding-top: 1.5rem;
+                text-align: left;
+            }
+            
+            .stage-marker {
+                margin: 0 0 1rem 0;
+                display: none; /* Hide circle markers on mobile for cleaner look */
+            }
+
+            .stat-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .testimonials-grid, .cta-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .footer-logo-col {
+                grid-column: 1 / -1;
+            }
+            
+            .footer-bottom {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .stat-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <svg class="logo-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M2 12c2.5 0 4.5-2 7-2s4.5 2 7 2 4.5-2 7-2v2c-2.5 0-4.5 2-7 2s-4.5-2-7-2-4.5 2-7 2v-2z"/>
+                    <path d="M2 18c2.5 0 4.5-2 7-2s4.5 2 7 2 4.5-2 7-2v2c-2.5 0-4.5 2-7 2s-4.5-2-7-2-4.5 2-7 2v-2z" opacity="0.6"/>
+                </svg>
+                <span class="logo-text">Nadi Foundation</span>
+            </a>
+            
+            <div class="nav-overlay" id="nav-overlay"></div>
+            
+            <div class="nav-links" id="nav-links">
+                <a href="#about" class="nav-link">About</a>
+                <a href="#programs" class="nav-link">Programs</a>
+                <a href="#impact" class="nav-link">Impact</a>
+                <a href="#voices" class="nav-link">Voices</a>
+                <a href="#contact" class="nav-link">Contact</a>
+                <a href="#donate" class="btn btn-primary" style="margin-left: 1rem;">Donate</a>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu">
+                <svg class="hamburger-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="container hero-content reveal">
+            <span class="eyebrow">River & wetland restoration · India</span>
+            <h1>A river only heals if the <span>whole stretch</span> heals with it.</h1>
+            <p class="hero-subhead">We restore rivers and wetlands by working directly with the villages, farmers, and schools along the riverbank — not just one-off cleanups.</p>
+            <div class="hero-buttons">
+                <a href="#donate" class="btn btn-primary">Support a river</a>
+                <a href="#programs" class="btn btn-outline">See our programs</a>
+            </div>
+        </div>
+        
+        <!-- Decorative Waves -->
+        <div class="hero-waves">
+            <svg viewBox="0 0 1440 320" xmlns="http://www.w3.org/2000/svg">
+                <path fill="#DEEFF7" fill-opacity="0.6" d="M0,160L48,176C96,192,192,224,288,213.3C384,203,480,149,576,144C672,139,768,181,864,197.3C960,213,1056,203,1152,176C1248,149,1344,107,1392,85.3L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
+                <path fill="#F1F8FC" fill-opacity="1" d="M0,224L60,224C120,224,240,224,360,208C480,192,600,160,720,165.3C840,171,960,213,1080,213.3C1200,213,1320,171,1380,149.3L1440,128L1440,320L1380,320C1320,320,1200,320,1080,320C960,320,840,320,720,320C600,320,480,320,360,320C240,320,120,320,60,320L0,320Z"></path>
+            </svg>
+        </div>
+        
+        <div class="stat-strip reveal">
+            <div class="stat-strip-container">
+                <span>6 rivers under restoration</span>
+                <span>41 km riverbank replanted</span>
+                <span>128 tonnes waste removed</span>
+                <span>73 partner villages</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section id="about" class="container">
+        <div class="about-grid">
+            <div class="reveal">
+                <span class="eyebrow">Our Story</span>
+                <h2>Born from the flood.</h2>
+                <p>Founded in 2019 in Nashik after a devastating monsoon flood exposed years of river neglect, Nadi Foundation started as a small citizen initiative. We realized that sporadic cleanups were not enough; a river's health is deeply intertwined with the communities living along its banks.</p>
+                <p>What grew from 11 student volunteers has now blossomed into a registered Section 8 non-profit operating across 3 states, dedicating our efforts to systemic, community-led ecological restoration.</p>
+                
+                <blockquote class="pull-quote">
+                    "We can't just clean the water; we have to rebuild the relationship between the river and the people who depend on it."
+                </blockquote>
+            </div>
+            
+            <div class="timeline reveal">
+                <div class="timeline-item">
+                    <div class="timeline-year">2019</div>
+                    <div class="timeline-title">The First Cleanup</div>
+                    <p class="timeline-desc">Nashik floods prompt 11 volunteers to clear debris from the Godavari riverbanks.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2020</div>
+                    <div class="timeline-title">Community Expansion</div>
+                    <p class="timeline-desc">Launched the first River Warden training program with 5 local villages.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2022</div>
+                    <div class="timeline-title">Official Registration</div>
+                    <p class="timeline-desc">Incorporated as a Section 8 non-profit and expanded into neighboring states.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2024</div>
+                    <div class="timeline-title">Scaling Impact</div>
+                    <p class="timeline-desc">Reached 6 active river restoration zones and over 70 partner communities.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs Section -->
+    <section id="programs" class="programs">
+        <div class="container reveal">
+            <span class="eyebrow">Our Programs</span>
+            <h2>The River Journey</h2>
+            <p style="max-width: 600px;">Our approach follows the natural flow of the river, addressing specific ecological and community needs at every stage.</p>
+            
+            <div class="programs-journey">
+                <div class="journey-line"></div>
+                
+                <div class="program-stage">
+                    <div class="stage-marker"><div class="stage-marker-inner"></div></div>
+                    <span class="mono-label">Upstream</span>
+                    <h3>Source Forest Watch</h3>
+                    <p>Replanting native tree cover at headwaters to reduce silt and flooding downstream.</p>
+                </div>
+                
+                <div class="program-stage">
+                    <div class="stage-marker"><div class="stage-marker-inner"></div></div>
+                    <span class="mono-label">Midstream</span>
+                    <h3>Riverbank Restoration</h3>
+                    <p>Clearing debris and replanting native reeds and grasses to stabilize the bank.</p>
+                </div>
+                
+                <div class="program-stage">
+                    <div class="stage-marker"><div class="stage-marker-inner"></div></div>
+                    <span class="mono-label">Village Stretch</span>
+                    <h3>Community Water Stewardship</h3>
+                    <p>Training local "river wardens" in water testing and flood response.</p>
+                </div>
+                
+                <div class="program-stage">
+                    <div class="stage-marker"><div class="stage-marker-inner"></div></div>
+                    <span class="mono-label">Downstream</span>
+                    <h3>School River Labs</h3>
+                    <p>Hands-on water-science kits and field trips for nearby government schools.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Section -->
+    <section id="impact" class="impact">
+        <div class="container reveal">
+            <span class="eyebrow">Our Impact</span>
+            <h2>Measurable Change</h2>
+            
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <div class="stat-number">41</div>
+                    <div class="stat-desc">km riverbank replanted</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">128</div>
+                    <div class="stat-desc">tonnes waste removed</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">73</div>
+                    <div class="stat-desc">partner villages</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">212</div>
+                    <div class="stat-desc">trained river wardens</div>
+                </div>
+            </div>
+            
+            <p class="audit-caption">Figures are self-reported as of current year and externally audited annually for 12A/80G compliance.</p>
+        </div>
+    </section>
+
+    <!-- Voices Section -->
+    <section id="voices" class="container reveal">
+        <span class="eyebrow">Voices of the River</span>
+        <h2>From the Community</h2>
+        
+        <div class="testimonials-grid">
+            <div class="quote-card">
+                <p class="quote-text">"Before the training, we didn't know how to test our well water. Now, as a River Warden, I can alert my village when agricultural runoff spikes after heavy rains."</p>
+                <div class="quote-author">
+                    <div class="author-avatar">P</div>
+                    <div class="author-info">
+                        <h4>Prakash</h4>
+                        <p>River Warden, Godavari Midstream</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="quote-card">
+                <p class="quote-text">"The School River Labs brought science to life. My students used to see the river just as water; now they see a complex ecosystem they want to protect."</p>
+                <div class="quote-author">
+                    <div class="author-avatar">M</div>
+                    <div class="author-info">
+                        <h4>Meena</h4>
+                        <p>Science Teacher, ZP Primary School</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="quote-card">
+                <p class="quote-text">"Stabilizing the banks with native reeds saved my crops from the last flood. The water used to eat away my land every year, but the roots hold it together now."</p>
+                <div class="quote-author">
+                    <div class="author-avatar">S</div>
+                    <div class="author-info">
+                        <h4>Sanjay</h4>
+                        <p>Farmer, Nashik District</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Get Involved Section -->
+    <section id="donate" class="cta">
+        <div class="container reveal">
+            <span class="eyebrow">Get Involved</span>
+            <h2>Take Action</h2>
+            
+            <div class="cta-grid">
+                <div class="cta-card">
+                    <div class="cta-number">01</div>
+                    <h3>Donate</h3>
+                    <p>₹1,200 replants and maintains 10 metres of riverbank for a season, supporting both native flora and local livelihoods.</p>
+                    <a href="#" class="text-link">Make a contribution &rarr;</a>
+                </div>
+                
+                <div class="cta-card">
+                    <div class="cta-number">02</div>
+                    <h3>Volunteer</h3>
+                    <p>Join a weekend cleanup or planting drive. No prior experience is needed, just a willingness to get your hands muddy.</p>
+                    <a href="#" class="text-link">View upcoming drives &rarr;</a>
+                </div>
+                
+                <div class="cta-card">
+                    <div class="cta-number">03</div>
+                    <h3>Partner</h3>
+                    <p>CSR teams and schools can co-sponsor a specific river stretch or establish a standing School River Lab in a local community.</p>
+                    <a href="#" class="text-link">Explore partnerships &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="container reveal">
+        <span class="eyebrow">Reach Out</span>
+        <h2>Contact Us</h2>
+        
+        <div class="contact-grid">
+            <div>
+                <ul class="contact-info-list">
+                    <li>
+                        <strong>Office Address</strong>
+                        12 Riverview Enclave, Gangapur Road<br>
+                        Nashik, Maharashtra 422013<br>
+                        India
+                    </li>
+                    <li>
+                        <strong>Email</strong>
+                        hello@nadifoundation.org
+                    </li>
+                    <li>
+                        <strong>Phone</strong>
+                        +91 98765 43210
+                    </li>
+                    <li>
+                        <strong>Registration</strong>
+                        Section 8 Non-Profit (CIN: U85300MH2022NPL123456)<br>
+                        12A/80G Compliant
+                    </li>
+                </ul>
+            </div>
+            
+            <div>
+                <form class="contact-form" onsubmit="event.preventDefault();">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="interest">I'm interested in:</label>
+                        <select id="interest" class="form-control">
+                            <option>Donating</option>
+                            <option>Volunteering</option>
+                            <option>CSR partnership</option>
+                            <option>Something else</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" class="form-control" required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary" style="align-self: flex-start;">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-logo-col">
+                    <a href="#" class="footer-logo">
+                        <svg class="logo-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M2 12c2.5 0 4.5-2 7-2s4.5 2 7 2 4.5-2 7-2v2c-2.5 0-4.5 2-7 2s-4.5-2-7-2-4.5 2-7 2v-2z"/>
+                            <path d="M2 18c2.5 0 4.5-2 7-2s4.5 2 7 2 4.5-2 7-2v2c-2.5 0-4.5 2-7 2s-4.5-2-7-2-4.5 2-7 2v-2z" opacity="0.6"/>
+                        </svg>
+                        <span class="logo-text" style="font-size: 1.5rem;">Nadi Foundation</span>
+                    </a>
+                    <p class="footer-desc">Restoring rivers and wetlands by working directly with the communities along the riverbank.</p>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Explore</h4>
+                    <ul class="footer-links">
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#programs">Programs</a></li>
+                        <li><a href="#impact">Our Impact</a></li>
+                        <li><a href="#voices">Stories</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Involved</h4>
+                    <ul class="footer-links">
+                        <li><a href="#donate">Donate</a></li>
+                        <li><a href="#donate">Volunteer</a></li>
+                        <li><a href="#donate">Partner</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Annual Reports</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div>&copy; 2024 Nadi Foundation. All rights reserved.</div>
+                <div>Designed for the River</div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Sticky Navigation
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 10) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const navLinks = document.getElementById('nav-links');
+        const navOverlay = document.getElementById('nav-overlay');
+        const links = document.querySelectorAll('.nav-link');
+
+        function toggleMenu() {
+            navLinks.classList.toggle('open');
+            navOverlay.classList.toggle('open');
+            
+            // Toggle hamburger to close icon (simplified)
+            if (navLinks.classList.contains('open')) {
+                menuBtn.innerHTML = '<svg class="hamburger-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>';
+            } else {
+                menuBtn.innerHTML = '<svg class="hamburger-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>';
+            }
+        }
+
+        menuBtn.addEventListener('click', toggleMenu);
+        navOverlay.addEventListener('click', toggleMenu);
+        
+        links.forEach(link => {
+            link.addEventListener('click', () => {
+                if (navLinks.classList.contains('open')) {
+                    toggleMenu();
+                }
+            });
+        });
+
+        // Scroll Reveal Animation (respecting prefers-reduced-motion)
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        
+        if (!prefersReducedMotion) {
+            const reveals = document.querySelectorAll('.reveal');
+            
+            const revealOnScroll = () => {
+                const windowHeight = window.innerHeight;
+                const elementVisible = 100;
+                
+                reveals.forEach(reveal => {
+                    const elementTop = reveal.getBoundingClientRect().top;
+                    if (elementTop < windowHeight - elementVisible) {
+                        reveal.classList.add('active');
+                    }
+                });
+            };
+            
+            window.addEventListener('scroll', revealOnScroll);
+            // Trigger once on load
+            revealOnScroll();
+        } else {
+            // If reduced motion is preferred, make all reveals active immediately
+            document.querySelectorAll('.reveal').forEach(el => el.classList.add('active'));
+        }
+    </script>
+</body>
+</html>
